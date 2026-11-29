@@ -242,3 +242,38 @@ footer {
         inset 0 0 10px rgba(255,255,255,0.15);
     transform: translateY(-3px);
 }
+/* Moonside~ physics + particle effects */
+.moonside-physics-object {
+    translate: var(--moonside-x, 0px) var(--moonside-y, 0px);
+    will-change: translate, opacity;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.moonside-physics-object.moonside-dragging {
+    cursor: grabbing;
+    z-index: 20;
+    transition: none !important;
+}
+
+.moonside-physics-object:not(.moonside-dragging) {
+    cursor: grab;
+}
+
+.moonside-physics-object.moonside-disintegrating {
+    opacity: 0 !important;
+    transition: opacity 180ms ease-out !important;
+    pointer-events: none !important;
+}
+
+.moonside-particle-layer {
+    contain: strict;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moonside-physics-object {
+        translate: none !important;
+        will-change: auto;
+    }
+}
